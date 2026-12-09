@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181549-7686-DingHuHyperdiskRegularSubsetFiniteCover",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite-dimensional complex Hilbert space $\\mathcal H$, every hyperdisk $S$ in $\\mathcal H$, and every regular subset $C$ of $S$, can $C$ be covered by finitely many hyperdisks $H_1,\\ldots,H_k$ contained in $C$?\n\n$$H_i\\subseteq C\\quad(1\\le i\\le k),\\qquad C=\\bigcup_{i=1}^{k}H_i.$$",
+          "title": "Finite hyperdisk covers of regular subsets (Ding–Hu)",
+          "value": "Lemma 1 gives a cover by at most two hyperdisks when the regular subset has span dimension two. The question asks whether any finite decomposition into sets with independent phases exists in arbitrary finite dimension."
+        },
+        "zh": {
+          "statement": "在任意有限维复希尔伯特空间 $\\mathcal H$ 中，给定任意超盘 $S$ 及其任意正则子集 $C$，能否用包含在 $C$ 中的有限个超盘 $H_1,\\ldots,H_k$ 覆盖 $C$？\n\n$$H_i\\subseteq C\\quad(1\\le i\\le k),\\qquad C=\\bigcup_{i=1}^{k}H_i.$$",
+          "title": "Ding–Hu 问题：超盘正则子集的有限超盘覆盖",
+          "value": "引理 1 表明，张成空间为二维的正则子集最多用两个超盘就能覆盖。此题追问在任意有限维情形下，能否仍将正则子集分解为有限个相位可独立变化的超盘。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Feng Ding",
+          "Xueyuan Hu"
+        ],
+        "locator": "§V, Conclusion, printed p. 8 (PDF p. 8), the second open question in the final paragraph, beginning “A related open question is whether a regular subset of a hyperdisk …”.",
+        "path": "README.md",
+        "prior_credit": "Ding and Hu posed the general question and proved in Lemma 1 that a regular subset of span dimension two is one hyperdisk or two pure states, each giving a one-dimensional hyperdisk.",
+        "revision": "e622f8c70a5372f5dec58c40c73cde91bee47305",
+        "sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227"
+      },
+      "state": "preparing",
+      "target_digest": "69cd5c32ede331fcfcc3a72690f316be49c1d1f303ff9e6c088f4774c1b58ab6"
+    }
+  }
 }
