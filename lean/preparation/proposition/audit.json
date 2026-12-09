@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-dimensional space has no unit vectors, so any admissible c there is empty and has an empty cover.",
+      "clause": "universal-domain",
+      "conclusion": "Every triple satisfying the premise must admit a finite family of hyperdisks contained in c whose union is c.",
+      "definitions": "EuclideanSpace ℂ (Fin n) supplies orthonormal coordinates for any finite-dimensional complex Hilbert space.",
+      "dependencies": "Orthonormal coordinates preserve norms and inner products, complex spans, intersections, inclusions and unions.",
+      "hypotheses": "IsRegularSubset c s requires s to be a hyperdisk and includes the span-intersection equality, which implies c ⊆ s.",
+      "nonvacuity": "A one-dimensional hyperdisk is regular in itself, so the antecedent is realizable by a nonempty set.",
+      "quantifiers": "The dimension n and both sets s and c are universally quantified before the existential cover.",
+      "scope_and_credit": "Ding and Hu pose this universal geometric question as the second open question in the final paragraph of §V, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1 the disk is one physical pure state represented by its entire unit-phase orbit. Changing between one-based and zero-based indices only relabels coordinates.",
+      "clause": "hyperdisk-definition",
+      "conclusion": "The full level set contains exactly the unit vectors with the specified coefficient moduli and includes every global phase of each such vector.",
+      "definitions": "Orthonormality and equality of spans make φ an orthonormal basis of span(s). Equality to the unit-vector level set supplies both directions of Eqs. (2)–(3).",
+      "dependencies": "The PiL2 space, orthonormality and inner product provide the coordinates. The unit-vector representation passes to rays because the level set is phase-saturated.",
+      "hypotheses": "Each r j is a fixed positive real and each member has unit norm. For a nonempty hyperdisk, a member and its orthonormal coordinates imply normalization of the modulus tuple.",
+      "nonvacuity": "A unit basis vector in complex dimension one and prescribed radius one give a nonempty instance of this definition.",
+      "quantifiers": "The dimension m, family φ and modulus tuple r are existential. Both the positivity and level tests range over all basis coordinates j.",
+      "scope_and_credit": "Definition 1 and Eqs. (1)–(3) are on p. 1 of Ding and Hu. Eq. (5) on p. 2 exhibits all basis phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If c = s the equality follows from inclusion in the span. If c is empty, its span contains only zero, which has norm zero and lies outside s.",
+      "clause": "regular-subset-definition",
+      "conclusion": "Every vector in the ambient hyperdisk lying in the complex span of c belongs to c, and every member of c lies in that intersection.",
+      "definitions": "The complex span of c intersected with s equals c, which is Definition 4, Eq. (14), with equality sides exchanged relative to the frozen prose.",
+      "dependencies": "The Lean predicate uses the underlying set of the complex submodule span. Taking unit-phase representatives preserves complex span and membership in the phase-saturated sets.",
+      "hypotheses": "The predicate requires the ambient s to be a hyperdisk. Its equality entails c is contained in s because every member of c belongs to the intersection.",
+      "nonvacuity": "For any nonempty ambient hyperdisk, taking the whole hyperdisk for c gives a nonempty instance of the regularity premise.",
+      "quantifiers": "The predicate applies to each pair c and s, without a restriction on the dimension of the complex span of c.",
+      "scope_and_credit": "This is Ding and Hu’s Definition 4. Their Lemma 1 gives one two-dimensional hyperdisk or two pure-state rays for a regular subset of span dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript numbers pieces from 1 through k and Fin k starts at zero. The family is empty for k = 0, and k = 1 suffices if c is itself a hyperdisk.",
+      "clause": "contained-finite-cover",
+      "conclusion": "Each h i is a hyperdisk with h i ⊆ c, and c equals the indexed union of h. The family may have overlapping members.",
+      "definitions": "A family indexed by Fin k represents a finite cover. Its indexed union contains exactly the points belonging to some member.",
+      "dependencies": "Eq. (16) uses hyperdisks contained in the set. The subsequent optimal-cover discussion measures the least number needed to cover it.",
+      "hypotheses": "The ambient hyperdisk and regularity are supplied by IsRegularSubset. The cover pieces inhabit the same ambient space.",
+      "nonvacuity": "A pure-state ray forms a one-dimensional hyperdisk. The dimension-two cases described in Lemma 1 have covers of size one or two.",
+      "quantifiers": "The witnesses k and h may depend on n, s and c, and every i in Fin k indexes a hyperdisk h i contained in c.",
+      "scope_and_credit": "The target registers Ding and Hu’s second question in the affirmative direction. TrureTuring’s separate Lean theorem refutes it in ambient dimension four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-family convention takes care of every empty c, including the only possible c in the zero-dimensional case.",
+      "clause": "empty-family",
+      "conclusion": "For the empty subset, choose k = 0 and its union equals c. A nonempty subset requires at least one index to be covered.",
+      "definitions": "Fin 0 indexes the empty family, and the union over that type is the empty set by the definition of indexed union.",
+      "dependencies": "The boundary clause uses Fin 0, indexed set union and the fact that a unit vector cannot be zero.",
+      "hypotheses": "The empty c is regular in any ambient hyperdisk because span(∅) contains only zero and the hyperdisk consists of unit vectors.",
+      "nonvacuity": "Nonempty regular subsets still require actual cover pieces since an empty indexed union cannot equal them.",
+      "quantifiers": "The number k ranges over natural numbers including zero. When k = 0, the universal condition on cover indices has an empty domain.",
+      "scope_and_credit": "The empty-family convention is explicit in the frozen manuscript. The Ding–Hu question and the registered four-dimensional refutation apply to nonempty examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7475f88afcde6a89ec76a02e3368b03fc5d0bc120a68ebbf8924bf587f7e0bd6",
+  "repository": "lean4human/L4H-20261209-181549-7686-DingHuHyperdiskRegularSubsetFiniteCover",
+  "reviewer_operation": "site-review-F40bhbFDPSVRSDSljKNjSXBiDOQ99wgBilX7oZMeXs4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover every mathematical clause of the second open question in Ding and Hu §V. The universal ambient domain, full hyperdisk level set from Definition 1, regularity equality from Definition 4, and finite contained union from the discussion at Eq. (16) are all represented. The empty-family convention handles the empty case. Each clause is anchored to the README and its Lean counterpart. The first, masking-machine question has a distinct source coordinate.",
+  "source_digest": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227",
+  "target_id": "proposition"
+}
