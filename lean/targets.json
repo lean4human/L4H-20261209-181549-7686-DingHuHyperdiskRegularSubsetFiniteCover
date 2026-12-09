@@ -24,6 +24,30 @@
           "value": "引理 1 表明，张成空间为二维的正则子集最多用两个超盘就能覆盖。此题追问在任意有限维情形下，能否仍将正则子集分解为有限个相位可独立变化的超盘。"
         }
       },
+      "review": {
+        "boundary_cases": "A single physical pure state gives a one-dimensional hyperdisk, the empty set uses the empty cover, and a whole hyperdisk covers itself with one piece.",
+        "correspondence": {
+          "conclusion": "Some finite family consists of hyperdisks contained in c and has union exactly c, following Eq. (16) and the optimal-cover discussion on p. 3.",
+          "correspondence": "Orthonormal coordinates transport the proposition to the Lean ambient spaces. The phase-saturated sets correspond to sets of rays and preserve the spans, inclusions and unions used in the question.",
+          "definitions": "Definition 1 and Eqs. (1)–(3) give the full level set. Eq. (5) describes its basis phases. Definition 4 and Eq. (14) give span-intersection regularity.",
+          "hypotheses": "The ambient space is finite-dimensional over ℂ and the subset is regular in an ambient hyperdisk. These are expressed by EuclideanSpace ℂ (Fin n) and IsRegularSubset c s.",
+          "reviewer": "site-review-F40bhbFDPSVRSDSljKNjSXBiDOQ99wgBilX7oZMeXs4",
+          "scope": "The affirmative proposition corresponds to the second question of §V. The first question concerns the maskable states of nondegenerate masking machines and has its own source coordinate.",
+          "source_statement": "The second open question in the final paragraph of Ding and Hu §V, arXiv:1909.11256v3, printed and PDF p. 8, asks whether a regular subset of a hyperdisk has a finite hyperdisk cover."
+        },
+        "dependencies": "The interpretation uses Definition 1, Eq. (5), Definition 4, Eq. (16) and finite-dimensional orthonormal coordinates. The frozen target imports Mathlib.Analysis.InnerProductSpace.PiL2.",
+        "domains": "The sets considered lie in the unit sphere of a finite-dimensional complex Hilbert space. Physical pure states are represented by full unit-phase orbits, and cover sizes are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ca6faa407a3e4bcc2e3b12b0bb7cf3e861f0796fa8efe85e991d52c0a9bdcfeb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7475f88afcde6a89ec76a02e3368b03fc5d0bc120a68ebbf8924bf587f7e0bd6"
+        },
+        "nonvacuity": "A one-dimensional hyperdisk is nonempty and is regular in itself. The cover for each admissible subset must satisfy both per-piece containment and equality of the union.",
+        "preparer": "site-publication-e622f8c70a5372f5dec58c40c73cde91bee47305",
+        "reviewer": "site-review-F40bhbFDPSVRSDSljKNjSXBiDOQ99wgBilX7oZMeXs4",
+        "source_sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227",
+        "target_digest": "69cd5c32ede331fcfcc3a72690f316be49c1d1f303ff9e6c088f4774c1b58ab6"
+      },
       "source": {
         "authors": [
           "Feng Ding",
@@ -35,7 +59,7 @@
         "revision": "e622f8c70a5372f5dec58c40c73cde91bee47305",
         "sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69cd5c32ede331fcfcc3a72690f316be49c1d1f303ff9e6c088f4774c1b58ab6"
     }
   }
