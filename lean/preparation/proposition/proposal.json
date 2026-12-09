@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite-dimensional complex Hilbert space $\\mathcal H$, every hyperdisk $S$ in $\\mathcal H$, and every regular subset $C$ of $S$",
+      "id": "universal-domain",
+      "lean_fragment": "∀ (n : ℕ) (s c : Set (EuclideanSpace ℂ (Fin n))),\n    DingHuHyperdiskCover.IsRegularSubset c s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Represent pure states by unit vectors, retaining all global phases. A set $S$ of unit vectors is a hyperdisk if there is an orthonormal basis $(\\phi_j)_{j=1}^m$ of $\\operatorname{span}_{\\mathbb C}(S)$ and fixed positive numbers $r_1,\\ldots,r_m$ such that the following equality holds.\n\n$$S=\\{\\psi\\in\\mathcal H\\mid\\|\\psi\\|=1,\\ |\\langle\\phi_j,\\psi\\rangle|=r_j\\quad(j=1,\\ldots,m)\\}$$",
+      "id": "hyperdisk-definition",
+      "lean_fragment": "∃ (m : ℕ) (φ : Fin m → EuclideanSpace ℂ (Fin n)) (r : Fin m → ℝ),\n    Orthonormal ℂ φ ∧ Submodule.span ℂ (Set.range φ) = Submodule.span ℂ s ∧\n      (∀ j, 0 < r j) ∧ s = {ψ | ‖ψ‖ = 1 ∧ ∀ j, ‖⟪φ j, ψ⟫_ℂ‖ = r j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $C$ of a hyperdisk $S$ is regular if $C=\\operatorname{span}_{\\mathbb C}(C)\\cap S$.",
+      "id": "regular-subset-definition",
+      "lean_fragment": "DingHuHyperdiskCover.IsHyperdisk s ∧ ((Submodule.span ℂ c : Set _) ∩ s = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite-dimensional complex Hilbert space $\\mathcal H$, every hyperdisk $S$ in $\\mathcal H$, and every regular subset $C$ of $S$, can $C$ be covered by finitely many hyperdisks $H_1,\\ldots,H_k$ contained in $C$?\n\n$$H_i\\subseteq C\\quad(1\\le i\\le k),\\qquad C=\\bigcup_{i=1}^{k}H_i.$$",
+      "id": "contained-finite-cover",
+      "lean_fragment": "∃ (k : ℕ) (h : Fin k → Set (EuclideanSpace ℂ (Fin n))),\n        (∀ i, DingHuHyperdiskCover.IsHyperdisk (h i) ∧ h i ⊆ c) ∧ c = ⋃ i, h i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty family is allowed, with empty union.",
+      "id": "empty-family",
+      "lean_fragment": "∃ (k : ℕ) (h : Fin k → Set (EuclideanSpace ℂ (Fin n))),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e622f8c70a5372f5dec58c40c73cde91bee47305",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the ambient complex Hilbert space, phase-saturated unit-vector hyperdisks, span-intersection regularity and existence of a finite family of contained hyperdisks whose union is the subset.",
+      "credit": "Feng Ding and Xueyuan Hu posed the question in the final paragraph of §V and proved the dimension-two result in Lemma 1 of arXiv:1909.11256v3. TrureTuring supplied the four-dimensional Lean refutation.",
+      "motivation": "Ding and Hu show that a regular subset with two-dimensional span admits a cover by at most two hyperdisks. The question asks whether some finite contained cover exists for every regular subset in finite dimension.",
+      "statement": "For every finite-dimensional complex Hilbert space $\\mathcal H$, every hyperdisk $S$ in $\\mathcal H$, and every regular subset $C$ of $S$, can $C$ be covered by finitely many hyperdisks $H_1,\\ldots,H_k$ contained in $C$?\n\n$$H_i\\subseteq C\\quad(1\\le i\\le k),\\qquad C=\\bigcup_{i=1}^{k}H_i.$$",
+      "title": "Finite hyperdisk covers of regular subsets (Ding–Hu)"
+    },
+    "zh": {
+      "contribution": "形式化用保留全局相位的单位向量表示纯态，以复线性张成与环境超盘的交集定义正则性，并固定由子集内部超盘组成的有限覆盖命题。",
+      "credit": "Feng Ding 与 Xueyuan Hu 在 arXiv:1909.11256v3 第 V 节末段提出本问，并在引理 1 证明二维情形。四维反例的 Lean 否证归于 TrureTuring。",
+      "motivation": "原文引理 1 说明，复线性张成空间为二维的正则子集最多用两个超盘覆盖。一般情形问的是任意有限维空间中是否仍有有限个内含超盘覆盖该子集。",
+      "statement": "在任意有限维复希尔伯特空间 $\\mathcal H$ 中，给定任意超盘 $S$ 及其任意正则子集 $C$，能否用包含在 $C$ 中的有限个超盘 $H_1,\\ldots,H_k$ 覆盖 $C$？\n\n$$H_i\\subseteq C\\quad(1\\le i\\le k),\\qquad C=\\bigcup_{i=1}^{k}H_i.$$",
+      "title": "Ding–Hu 问题：超盘正则子集的有限超盘覆盖"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181549-7686-DingHuHyperdiskRegularSubsetFiniteCover",
+  "review_scope": {
+    "boundary_cases": "A single physical pure state gives a one-dimensional hyperdisk, the empty set uses the empty cover, and a whole hyperdisk covers itself with one piece.",
+    "correspondence": {
+      "conclusion": "Some finite family consists of hyperdisks contained in c and has union exactly c, following Eq. (16) and the optimal-cover discussion on p. 3.",
+      "correspondence": "Orthonormal coordinates transport the proposition to the Lean ambient spaces. The phase-saturated sets correspond to sets of rays and preserve the spans, inclusions and unions used in the question.",
+      "definitions": "Definition 1 and Eqs. (1)–(3) give the full level set. Eq. (5) describes its basis phases. Definition 4 and Eq. (14) give span-intersection regularity.",
+      "hypotheses": "The ambient space is finite-dimensional over ℂ and the subset is regular in an ambient hyperdisk. These are expressed by EuclideanSpace ℂ (Fin n) and IsRegularSubset c s.",
+      "reviewer": "site-review-F40bhbFDPSVRSDSljKNjSXBiDOQ99wgBilX7oZMeXs4",
+      "scope": "The affirmative proposition corresponds to the second question of §V. The first question concerns the maskable states of nondegenerate masking machines and has its own source coordinate.",
+      "source_statement": "The second open question in the final paragraph of Ding and Hu §V, arXiv:1909.11256v3, printed and PDF p. 8, asks whether a regular subset of a hyperdisk has a finite hyperdisk cover."
+    },
+    "dependencies": "The interpretation uses Definition 1, Eq. (5), Definition 4, Eq. (16) and finite-dimensional orthonormal coordinates. The frozen target imports Mathlib.Analysis.InnerProductSpace.PiL2.",
+    "domains": "The sets considered lie in the unit sphere of a finite-dimensional complex Hilbert space. Physical pure states are represented by full unit-phase orbits, and cover sizes are natural numbers.",
+    "nonvacuity": "A one-dimensional hyperdisk is nonempty and is regular in itself. The cover for each admissible subset must satisfy both per-piece containment and equality of the union.",
+    "preparer": "site-publication-e622f8c70a5372f5dec58c40c73cde91bee47305",
+    "reviewer": "site-review-F40bhbFDPSVRSDSljKNjSXBiDOQ99wgBilX7oZMeXs4",
+    "source_sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227",
+    "target_digest": "69cd5c32ede331fcfcc3a72690f316be49c1d1f303ff9e6c088f4774c1b58ab6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Ding",
+      "Xueyuan Hu"
+    ],
+    "locator": "§V, Conclusion, printed p. 8 (PDF p. 8), the second open question in the final paragraph, beginning “A related open question is whether a regular subset of a hyperdisk …”.",
+    "path": "README.md",
+    "prior_credit": "Ding and Hu posed the general question and proved in Lemma 1 that a regular subset of span dimension two is one hyperdisk or two pure states, each giving a one-dimensional hyperdisk.",
+    "revision": "e622f8c70a5372f5dec58c40c73cde91bee47305",
+    "sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227"
+  },
+  "source_digest": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227",
+  "sources": {
+    "README.md": {
+      "sha256": "753a4f8df81b3b4d6d0c01ef3a471bb9aed2969561cda3ae8c0b09e1f6b6d227"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped InnerProductSpace\n\n/-- Ding–Hu Definition 1, expressed as a full level set of unit vectors. -/\ndef DingHuHyperdiskCover.IsHyperdisk {n : ℕ} (s : Set (EuclideanSpace ℂ (Fin n))) : Prop :=\n  ∃ (m : ℕ) (φ : Fin m → EuclideanSpace ℂ (Fin n)) (r : Fin m → ℝ),\n    Orthonormal ℂ φ ∧ Submodule.span ℂ (Set.range φ) = Submodule.span ℂ s ∧\n      (∀ j, 0 < r j) ∧ s = {ψ | ‖ψ‖ = 1 ∧ ∀ j, ‖⟪φ j, ψ⟫_ℂ‖ = r j}\n\n/-- Ding–Hu Definition 4. -/\ndef DingHuHyperdiskCover.IsRegularSubset {n : ℕ}\n    (c s : Set (EuclideanSpace ℂ (Fin n))) : Prop :=\n  DingHuHyperdiskCover.IsHyperdisk s ∧ ((Submodule.span ℂ c : Set _) ∩ s = c)\n\n/-- Ding–Hu §V, second open question, with the contained covers of Eq. (16). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (s c : Set (EuclideanSpace ℂ (Fin n))),\n    DingHuHyperdiskCover.IsRegularSubset c s →\n      ∃ (k : ℕ) (h : Fin k → Set (EuclideanSpace ℂ (Fin n))),\n        (∀ i, DingHuHyperdiskCover.IsHyperdisk (h i) ∧ h i ⊆ c) ∧ c = ⋃ i, h i\n",
+    "state": "preparing",
+    "target_digest": "69cd5c32ede331fcfcc3a72690f316be49c1d1f303ff9e6c088f4774c1b58ab6"
+  },
+  "target_id": "proposition"
+}
